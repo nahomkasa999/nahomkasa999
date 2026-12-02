@@ -150,6 +150,24 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
+      title: "Contract Engineering Assistant",
+      techStack: [
+        "Next.js 16",
+        "TypeScript",
+        "Hono",
+        "Neon Postgres",
+        "pgvector",
+        "Gemini",
+        "Trigger.dev",
+      ],
+      description:
+        "AI assistant for contract engineers on large construction projects — turns hours of digging through hundred-page contracts and months of letters into a cited reply draft. It can process large documents: contracts of hundreds of pages, split by phase and lot. Generic AI hallucinates clause numbers and invents citations, which is dangerous when a letter is a legal position, so every draft is grounded in retrieved evidence only. Ingestion uses the PDF text layer where present and OCR otherwise, with per-page confidence — low-confidence pages are flagged for human review, never silently passed through — then clause-aware chunking by Clause/Article/Section with page numbers preserved. Retrieval narrows by contract and lot first, then exact reference, exact clause, thread history, keyword overlap, and pgvector similarity, so a draft can only cite its own contract. Every draft passes a citation gate: any unresolved citation blocks it as needs-review, never ready. Evaluated on a golden set of real letters (20+ cases, ≥90% required-source recall target). Built price-sensitive, with monthly pilot budgets for OCR and embedding tokens that stop jobs instead of overspending. Live on Vercel.",
+      link: {
+        label: "contract-engineering.vercel.app",
+        href: "https://contract-engineering.vercel.app",
+      },
+    },
+    {
       title: "AI Book Narrator Studio",
       techStack: ["Python", "Kokoro TTS", "RunPod", "Gemini API"],
       description:
